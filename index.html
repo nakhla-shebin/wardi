@@ -7,20 +7,23 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="وردي">
+<meta name="apple-mobile-web-app-title" content="Wird">
 <meta name="format-detection" content="telephone=no">
-<title>متابعة الورد اليومي — حروفي</title>
+<title>Wird · Quran Reading Tracker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231F3B2C'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23B08D57'%3E%D9%88%3C/text%3E%3C/svg%3E">
 <style>
 :root{--dark:#1F3B2C;--gold:#B08D57;--paper:#FBFAF6;--calc:#EFECE2;--line:#D8D2C4;--txt:#1B1B1B;--mut:#6E6A61;--w:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--txt);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.55;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,"Noto Naskh Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.55;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 .wrap{max-width:480px;margin:0 auto;padding:0 14px}
 header.top{background:var(--dark);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 12px;position:sticky;top:0;z-index:10}
-header.top .wrap{padding:0 14px}
-header.top h1{margin:0;font-size:19px;font-weight:700}
+header.top .wrap{padding:0 14px;display:flex;align-items:center;gap:10px}
+header.top .htxt{flex:1;min-width:0}
+header.top h1{margin:0;font-size:19px;font-weight:700;line-height:1.25}
 header.top .who{font-size:12.5px;color:var(--gold);font-weight:700;margin-top:1px}
+.gear{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:11px;width:38px;height:38px;font-size:17px;cursor:pointer;flex:0 0 auto;line-height:1;padding:0}
 .card{background:var(--w);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
 .card.tight{padding:10px 14px}
 h2.sec{font-size:13px;color:var(--mut);margin:16px 0 6px;font-weight:700}
@@ -46,7 +49,9 @@ h2.sec{font-size:13px;color:var(--mut);margin:16px 0 6px;font-weight:700}
 .btn.sm{padding:9px 12px;font-size:13.5px;width:auto;border-radius:10px}
 label.f{display:block;font-size:12.5px;color:var(--mut);font-weight:700;margin:10px 0 4px}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--w);font-family:inherit;font-size:16px;color:var(--txt)}
-input[type=date]{direction:ltr;text-align:right}
+input[type=date]{direction:ltr}
+[dir=rtl] input[type=date]{text-align:right}
+[dir=ltr] input[type=date]{text-align:left}
 .row{display:flex;gap:10px;align-items:center}
 .row>*{flex:1}
 .item{display:flex;gap:10px;align-items:center;border-bottom:1px solid #EFEADF;padding:10px 0}
@@ -54,16 +59,16 @@ input[type=date]{direction:ltr;text-align:right}
 .item .main{flex:1;min-width:0}
 .item .t1{font-size:14.5px;font-weight:600}
 .item .t2{font-size:12.5px;color:var(--mut)}
-.item .del{border:0;background:none;color:#B25B5B;font-size:19px;padding:6px 8px;cursor:pointer}
+.item .del{border:0;background:none;color:#B25B5B;font-size:19px;padding:6px 8px;cursor:pointer;flex:0 0 auto}
 .badge{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--calc);color:var(--mut);font-weight:700;white-space:nowrap}
 .badge.due{background:#F7E7C8;color:#8A5A12}
 .badge.late{background:#F7DADA;color:#9C2B2B}
 .badge.ok{background:#E3EFE6;color:#1E6B3A}
-.juzrow{display:grid;grid-template-columns:30px 1fr 44px;gap:8px;align-items:center;padding:5px 6px;border-radius:8px}
+.juzrow{display:grid;grid-template-columns:30px 1fr 46px;gap:8px;align-items:center;padding:5px 6px;border-radius:8px}
 .juzrow.cur{background:#F7EEDC}
 .juzrow .n{font-size:13px;font-weight:700;color:var(--dark)}
 .juzrow .bar{height:8px;margin:0}
-.juzrow .pc{font-size:12px;color:var(--mut);text-align:left}
+.juzrow .pc{font-size:12px;color:var(--mut);text-align:end}
 .empty{color:var(--mut);font-size:14px;text-align:center;padding:16px 0}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:var(--w);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20;box-shadow:0 -2px 10px rgba(0,0,0,.04)}
 .tabs button{flex:1;border:0;background:none;padding:7px 2px 8px;font-family:inherit;font-size:11px;color:var(--mut);cursor:pointer;line-height:1.2}
@@ -72,7 +77,7 @@ input[type=date]{direction:ltr;text-align:right}
 .tabs button.on svg{stroke-width:2.2}
 input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,87,.18)}
 .quickrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
-.quickrow .btn{width:100%;padding:11px 4px;font-size:13.5px;white-space:nowrap;border-radius:10px}
+.quickrow .btn{width:100%;padding:11px 4px;font-size:13.5%;font-size:13.5px;white-space:nowrap;border-radius:10px}
 .screen-title{font-size:17px;font-weight:800;color:var(--dark);margin:0 0 4px}
 .date2{font-size:13px;color:var(--mut)}
 .toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%) translateY(20px);background:var(--dark);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:88%;text-align:center}
@@ -81,168 +86,492 @@ input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 
 .hint b{color:var(--dark)}
 .warn{background:#F7E7C8;color:#8A5A12;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:10px 0}
 .foot{text-align:center;font-size:11.5px;color:var(--mut);margin:18px 0 6px;line-height:1.7}
+.picker{position:fixed;inset:0;background:var(--dark);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:6vh 22px 22px;overflow:auto}
+.picker .box{width:100%;max-width:420px}
+.picker .globe{text-align:center;font-size:34px;line-height:1;margin-bottom:10px}
+.picker .pt{text-align:center;color:#fff;font-size:17px;font-weight:700;margin-bottom:4px}
+.picker .ps{text-align:center;color:rgba(255,255,255,.72);font-size:13px;margin-bottom:16px}
+.langbtn{display:block;width:100%;text-align:center;padding:14px;margin-bottom:9px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.langbtn:hover{background:rgba(255,255,255,.12)}
+.langbtn.on{background:var(--gold);border-color:var(--gold);color:#1B1B1B}
+.langrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.langrow .langbtn{margin:0;background:var(--w);border:1px solid var(--line);color:var(--dark);font-size:15px}
+.langrow .langbtn.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.credit{font-size:12.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.7}
+.credit b{color:var(--dark)}
 @media (prefers-color-scheme: dark){body{background:var(--paper)}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><h1>متابعة الورد اليومي</h1><div class="who">محمد صبحى الفرماوي &nbsp;|&nbsp; حروفي</div></div></header>
+<header class="top"><div class="wrap">
+  <div class="htxt"><h1 id="appTitle">Wird</h1><div class="who">محمد صبحى الفرماوي &nbsp;|&nbsp; حروفي</div></div>
+  <button class="gear" id="gear" aria-label="Settings">⚙</button>
+</div></header>
 <main id="view" class="wrap"></main>
 <nav class="tabs" id="tabs">
-  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3.2l9 7.4"/><path d="M5.5 9.4V20.8h13V9.4"/></svg>الرئيسية</button>
-  <button data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h6.5A2.5 2.5 0 0 1 13 7v13.5a2 2 0 0 0-2-2H4z"/><path d="M20 4.5h-4.5A2.5 2.5 0 0 0 13 7v13.5a2 2 0 0 1 2-2h5z"/></svg>السجل</button>
-  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.2"/></svg>الخطة</button>
-  <button data-tab="juz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg>الأجزاء</button>
-  <button data-tab="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14.5 5.5l4 4"/></svg>الحفظ</button>
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3.2l9 7.4"/><path d="M5.5 9.4V20.8h13V9.4"/></svg><span id="navHome">Home</span></button>
+  <button data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h6.5A2.5 2.5 0 0 1 13 7v13.5a2 2 0 0 0-2-2H4z"/><path d="M20 4.5h-4.5A2.5 2.5 0 0 0 13 7v13.5a2 2 0 0 1 2-2h5z"/></svg><span id="navLog">Log</span></button>
+  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.2"/></svg><span id="navPlan">Plan</span></button>
+  <button data-tab="juz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg><span id="navJuz">Juz</span></button>
+  <button data-tab="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14.5 5.5l4 4"/></svg><span id="navMemo">Memorise</span></button>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="picker" id="picker" style="display:none"><div class="box">
+  <div class="globe">🌍</div>
+  <div class="pt" id="pickTitle">Choose your language</div>
+  <div class="pt" dir="rtl" style="font-size:15px;font-weight:600;margin-top:-2px">اختر لغتك</div>
+  <div class="ps" id="pickSub" style="margin-bottom:0">You can change it later in Settings</div>
+  <div class="ps" dir="rtl" style="margin-top:2px">يمكنك تغييرها لاحقًا من الإعدادات</div>
+  <div id="langList"></div>
+</div></div>
 <script>
 var TOTAL=604;
 var JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
-var SURAHS=[[1,'الفاتحة',1,1,7],
-[2,'البقرة',2,49,286],
-[3,'آل عمران',50,76,200],
-[4,'النساء',77,106,176],
-[5,'المائدة',106,127,120],
-[6,'الأنعام',128,150,165],
-[7,'الأعراف',151,176,206],
-[8,'الأنفال',177,186,75],
-[9,'التوبة',187,207,129],
-[10,'يونس',208,221,109],
-[11,'هود',221,235,123],
-[12,'يوسف',235,248,111],
-[13,'الرعد',249,255,43],
-[14,'إبراهيم',255,261,52],
-[15,'الحجر',262,267,99],
-[16,'النحل',267,281,128],
-[17,'الإسراء',282,293,111],
-[18,'الكهف',293,304,110],
-[19,'مريم',305,312,98],
-[20,'طه',312,321,135],
-[21,'الأنبياء',322,331,112],
-[22,'الحج',332,341,78],
-[23,'المؤمنون',342,349,118],
-[24,'النور',350,359,64],
-[25,'الفرقان',359,366,77],
-[26,'الشعراء',367,376,227],
-[27,'النمل',377,385,93],
-[28,'القصص',385,396,88],
-[29,'العنكبوت',396,404,69],
-[30,'الروم',404,410,60],
-[31,'لقمان',411,414,34],
-[32,'السجدة',415,417,30],
-[33,'الأحزاب',418,427,73],
-[34,'سبأ',428,434,54],
-[35,'فاطر',434,440,45],
-[36,'يس',440,445,83],
-[37,'الصافات',446,452,182],
-[38,'ص',453,458,88],
-[39,'الزمر',458,467,75],
-[40,'غافر',467,476,85],
-[41,'فصلت',477,482,54],
-[42,'الشورى',483,489,53],
-[43,'الزخرف',489,495,89],
-[44,'الدخان',496,498,59],
-[45,'الجاثية',499,502,37],
-[46,'الأحقاف',502,506,35],
-[47,'محمد',507,510,38],
-[48,'الفتح',511,515,29],
-[49,'الحجرات',515,517,18],
-[50,'ق',518,520,45],
-[51,'الذاريات',520,523,60],
-[52,'الطور',523,525,49],
-[53,'النجم',526,528,62],
-[54,'القمر',528,531,55],
-[55,'الرحمن',531,534,78],
-[56,'الواقعة',534,537,96],
-[57,'الحديد',537,541,29],
-[58,'المجادلة',542,545,22],
-[59,'الحشر',545,548,24],
-[60,'الممتحنة',549,551,13],
-[61,'الصف',551,552,14],
-[62,'الجمعة',553,554,11],
-[63,'المنافقون',554,555,11],
-[64,'التغابن',556,557,18],
-[65,'الطلاق',558,559,12],
-[66,'التحريم',560,561,12],
-[67,'الملك',562,564,30],
-[68,'القلم',564,566,52],
-[69,'الحاقة',566,568,52],
-[70,'المعارج',568,570,44],
-[71,'نوح',570,571,28],
-[72,'الجن',572,573,28],
-[73,'المزمل',574,575,20],
-[74,'المدثر',575,577,56],
-[75,'القيامة',577,578,40],
-[76,'الإنسان',578,580,31],
-[77,'المرسلات',580,581,50],
-[78,'النبأ',582,583,40],
-[79,'النازعات',583,584,46],
-[80,'عبس',585,585,42],
-[81,'التكوير',586,586,29],
-[82,'الانفطار',587,587,19],
-[83,'المطففين',587,589,36],
-[84,'الانشقاق',589,589,25],
-[85,'البروج',590,590,22],
-[86,'الطارق',591,591,17],
-[87,'الأعلى',591,592,19],
-[88,'الغاشية',592,592,26],
-[89,'الفجر',593,594,30],
-[90,'البلد',594,594,20],
-[91,'الشمس',595,595,15],
-[92,'الليل',595,596,21],
-[93,'الضحى',596,596,11],
-[94,'الشرح',596,596,8],
-[95,'التين',597,597,8],
-[96,'العلق',597,597,19],
-[97,'القدر',598,598,5],
-[98,'البينة',598,599,8],
-[99,'الزلزلة',599,599,8],
-[100,'العاديات',599,600,11],
-[101,'القارعة',600,600,11],
-[102,'التكاثر',600,600,8],
-[103,'العصر',601,601,3],
-[104,'الهمزة',601,601,9],
-[105,'الفيل',601,601,5],
-[106,'قريش',602,602,4],
-[107,'الماعون',602,602,7],
-[108,'الكوثر',602,602,3],
-[109,'الكافرون',603,603,6],
-[110,'النصر',603,603,3],
-[111,'المسد',603,603,5],
-[112,'الإخلاص',604,604,4],
-[113,'الفلق',604,604,5],
-[114,'الناس',604,604,6]];
-var KEY='wird_v1';
+var SURAHS=[
+[1,'الفاتحة','Al-Fatihah',1,1,7],
+[2,'البقرة','Al-Baqarah',2,49,286],
+[3,'آل عمران','Ali \'Imran',50,76,200],
+[4,'النساء','An-Nisa',77,106,176],
+[5,'المائدة','Al-Ma\'idah',106,127,120],
+[6,'الأنعام','Al-An\'am',128,150,165],
+[7,'الأعراف','Al-A\'raf',151,176,206],
+[8,'الأنفال','Al-Anfal',177,186,75],
+[9,'التوبة','At-Tawbah',187,207,129],
+[10,'يونس','Yunus',208,221,109],
+[11,'هود','Hud',221,235,123],
+[12,'يوسف','Yusuf',235,248,111],
+[13,'الرعد','Ar-Ra\'d',249,255,43],
+[14,'إبراهيم','Ibrahim',255,261,52],
+[15,'الحجر','Al-Hijr',262,267,99],
+[16,'النحل','An-Nahl',267,281,128],
+[17,'الإسراء','Al-Isra',282,293,111],
+[18,'الكهف','Al-Kahf',293,304,110],
+[19,'مريم','Maryam',305,312,98],
+[20,'طه','Taha',312,321,135],
+[21,'الأنبياء','Al-Anbya',322,331,112],
+[22,'الحج','Al-Hajj',332,341,78],
+[23,'المؤمنون','Al-Mu\'minun',342,349,118],
+[24,'النور','An-Nur',350,359,64],
+[25,'الفرقان','Al-Furqan',359,366,77],
+[26,'الشعراء','Ash-Shu\'ara',367,376,227],
+[27,'النمل','An-Naml',377,385,93],
+[28,'القصص','Al-Qasas',385,396,88],
+[29,'العنكبوت','Al-\'Ankabut',396,404,69],
+[30,'الروم','Ar-Rum',404,410,60],
+[31,'لقمان','Luqman',411,414,34],
+[32,'السجدة','As-Sajdah',415,417,30],
+[33,'الأحزاب','Al-Ahzab',418,427,73],
+[34,'سبأ','Saba',428,434,54],
+[35,'فاطر','Fatir',434,440,45],
+[36,'يس','Ya-Sin',440,445,83],
+[37,'الصافات','As-Saffat',446,452,182],
+[38,'ص','Sad',453,458,88],
+[39,'الزمر','Az-Zumar',458,467,75],
+[40,'غافر','Ghafir',467,476,85],
+[41,'فصلت','Fussilat',477,482,54],
+[42,'الشورى','Ash-Shuraa',483,489,53],
+[43,'الزخرف','Az-Zukhruf',489,495,89],
+[44,'الدخان','Ad-Dukhan',496,498,59],
+[45,'الجاثية','Al-Jathiyah',499,502,37],
+[46,'الأحقاف','Al-Ahqaf',502,506,35],
+[47,'محمد','Muhammad',507,510,38],
+[48,'الفتح','Al-Fath',511,515,29],
+[49,'الحجرات','Al-Hujurat',515,517,18],
+[50,'ق','Qaf',518,520,45],
+[51,'الذاريات','Adh-Dhariyat',520,523,60],
+[52,'الطور','At-Tur',523,525,49],
+[53,'النجم','An-Najm',526,528,62],
+[54,'القمر','Al-Qamar',528,531,55],
+[55,'الرحمن','Ar-Rahman',531,534,78],
+[56,'الواقعة','Al-Waqi\'ah',534,537,96],
+[57,'الحديد','Al-Hadid',537,541,29],
+[58,'المجادلة','Al-Mujadila',542,545,22],
+[59,'الحشر','Al-Hashr',545,548,24],
+[60,'الممتحنة','Al-Mumtahanah',549,551,13],
+[61,'الصف','As-Saf',551,552,14],
+[62,'الجمعة','Al-Jumu\'ah',553,554,11],
+[63,'المنافقون','Al-Munafiqun',554,555,11],
+[64,'التغابن','At-Taghabun',556,557,18],
+[65,'الطلاق','At-Talaq',558,559,12],
+[66,'التحريم','At-Tahrim',560,561,12],
+[67,'الملك','Al-Mulk',562,564,30],
+[68,'القلم','Al-Qalam',564,566,52],
+[69,'الحاقة','Al-Haqqah',566,568,52],
+[70,'المعارج','Al-Ma\'arij',568,570,44],
+[71,'نوح','Nuh',570,571,28],
+[72,'الجن','Al-Jinn',572,573,28],
+[73,'المزمل','Al-Muzzammil',574,575,20],
+[74,'المدثر','Al-Muddaththir',575,577,56],
+[75,'القيامة','Al-Qiyamah',577,578,40],
+[76,'الإنسان','Al-Insan',578,580,31],
+[77,'المرسلات','Al-Mursalat',580,581,50],
+[78,'النبأ','An-Naba',582,583,40],
+[79,'النازعات','An-Nazi\'at',583,584,46],
+[80,'عبس','\'Abasa',585,585,42],
+[81,'التكوير','At-Takwir',586,586,29],
+[82,'الانفطار','Al-Infitar',587,587,19],
+[83,'المطففين','Al-Mutaffifin',587,589,36],
+[84,'الانشقاق','Al-Inshiqaq',589,589,25],
+[85,'البروج','Al-Buruj',590,590,22],
+[86,'الطارق','At-Tariq',591,591,17],
+[87,'الأعلى','Al-A\'la',591,592,19],
+[88,'الغاشية','Al-Ghashiyah',592,592,26],
+[89,'الفجر','Al-Fajr',593,594,30],
+[90,'البلد','Al-Balad',594,594,20],
+[91,'الشمس','Ash-Shams',595,595,15],
+[92,'الليل','Al-Layl',595,596,21],
+[93,'الضحى','Ad-Duhaa',596,596,11],
+[94,'الشرح','Ash-Sharh',596,596,8],
+[95,'التين','At-Tin',597,597,8],
+[96,'العلق','Al-\'Alaq',597,597,19],
+[97,'القدر','Al-Qadr',598,598,5],
+[98,'البينة','Al-Bayyinah',598,599,8],
+[99,'الزلزلة','Az-Zalzalah',599,599,8],
+[100,'العاديات','Al-\'Adiyat',599,600,11],
+[101,'القارعة','Al-Qari\'ah',600,600,11],
+[102,'التكاثر','At-Takathur',600,600,8],
+[103,'العصر','Al-\'Asr',601,601,3],
+[104,'الهمزة','Al-Humazah',601,601,9],
+[105,'الفيل','Al-Fil',601,601,5],
+[106,'قريش','Quraysh',602,602,4],
+[107,'الماعون','Al-Ma\'un',602,602,7],
+[108,'الكوثر','Al-Kawthar',602,602,3],
+[109,'الكافرون','Al-Kafirun',603,603,6],
+[110,'النصر','An-Nasr',603,603,3],
+[111,'المسد','Al-Masad',603,603,5],
+[112,'الإخلاص','Al-Ikhlas',604,604,4],
+[113,'الفلق','Al-Falaq',604,604,5],
+[114,'الناس','An-Nas',604,604,6]
+];
+var LANGS=[
+ {code:'ar',name:'العربية',locale:'ar-EG-u-nu-latn',dir:'rtl'},
+ {code:'en',name:'English',locale:'en-GB',dir:'ltr'},
+ {code:'fr',name:'Français',locale:'fr-FR',dir:'ltr'},
+ {code:'es',name:'Español',locale:'es-ES',dir:'ltr'},
+ {code:'tr',name:'Türkçe',locale:'tr-TR',dir:'ltr'},
+ {code:'id',name:'Bahasa Indonesia',locale:'id-ID',dir:'ltr'}
+];
+
+var DICT={
+ar:{
+ appTitle:"متابعة الورد اليومي", pickTitle:"اختر لغتك", pickSub:"تقدر تغيّرها بعدين من الإعدادات",
+ navHome:"الرئيسية", navLog:"السجل", navPlan:"الخطة", navJuz:"الأجزاء", navMemo:"الحفظ",
+ heroOf:"من {T} صفحة", emptyLog:"لسه مفيش ورد مسجّل",
+ chipJuz:"الجزء {n}", chipJuzNone:"الجزء —", chipSuraNone:"السورة —",
+ noPlan:"اختار تاريخ الختمة من «الخطة» عشان تعرف المطلوب منك كل يوم",
+ badDate:"تاريخ الختمة لازم يكون بعد تاريخ البداية",
+ ahead:"متقدم بـ {d} · كمّل {n} النهاردة", behind:"متأخر بـ {d} · اقرأ {n} النهاردة", onTime:"في الميعاد بالظبط · اقرأ {n} النهاردة",
+ btnLogToday:"+ سجّل ورد النهاردة",
+ statToday:"صفحات النهاردة", statStreak:"أطول سلسلة", statTotal:"إجمالي الصفحات",
+ secReviews:"مراجعات الحفظ", dueToday:" · مستحق النهاردة ({n})",
+ emptyMemoHome:"لسه مفيش حفظ مسجّل · سجّله من «الحفظ»",
+ secBackup:"نسخة احتياطية", btnBackup:"احفظ نسخة على الموبايل", btnRestore:"استرجاع",
+ footNote:"البيانات محفوظة على الموبايل بس، ومفيش أي اتصال بالإنترنت.",
+ footHow:"أضفه للشاشة الرئيسية: من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».",
+ quickTitle:"سجّل ورد النهاردة", fromPage:"من صفحة", toPage:"إلى صفحة", toPagePh:"اكتب رقم الصفحة اللي وقفت عندها",
+ orTap:"أو دوس على عدد الصفحات وخلاص:", onePage:"صفحة واحدة", fivePages:"5 صفحات", tenPages:"10 صفحات",
+ save:"حفظ", back:"رجوع",
+ statLast:"آخر صفحة وصلت لها", addDay:"إضافة يوم", date:"التاريخ", type:"النوع",
+ typeRead:"قراءة", typeReview:"مراجعة", typeMemo:"حفظ", typeListen:"استماع",
+ noteOpt:"ملاحظة (اختياري)", notePh:"مثال: بعد الفجر", add:"أضف",
+ loggedDays:"الأيام المسجّلة ({n})", emptyDays:"لسه مفيش أيام مسجّلة", range:"من {a} إلى {b}", cDelDay:"تحذف اليوم ده؟",
+ planQ:"عايز تختم امتى؟", endNone:"لسه مختارتش تاريخ", endIs:"الختمة يوم {d}",
+ m1:"شهر", m2:"شهرين", m3:"3 شهور", m6:"6 شهور", y1:"سنة",
+ planEmpty:"اختار تاريخ، وهحسب لك كل يوم تقرأ قد إيه.",
+ statNeed:"مطلوب منك كل يوم", statDaysLeft:"يوم باقي", statPagesLeft:"صفحة باقية",
+ statShould:"المفروض تكون وصلت لها", statPerDayStart:"صفحة/يوم لو بدأت من أول المصحف", statDiff:"الفرق عن الخطة",
+ diffAhead:"متقدم {n}", diffBehind:"متأخر {n}", diffOn:"في الميعاد",
+ hintStarted:"بدأت من {d} · لو التأخير زاد، الرقم اللي فوق بيتغيّر لوحده.",
+ juzReached:"واصل لصفحة", juzPct:"من المصحف", juzCurrent:"الجزء الحالي",
+ addMemo:"سجّل حفظ جديد", whatMemo:"اللي حفظته", whatMemoPh:"مثال: سورة الملك 1-5",
+ memosSec:"الحفظ والمراجعة ({n})", emptyMemo:"لسه مفيش حفظ مسجّل",
+ memorisedOn:"حفظته {d}", nextReview:"المراجعة القادمة {d}",
+ stDone:"خلصت مراجعاته", stDue:"مستحق النهاردة", stLate:"متأخر {d}", stSoon:"بعد {d}", btnDone:"خلصت",
+ memoHint:"كل مرة تدوس «خلصت» بيزيد رقم المرحلة، والموعد الجاي يتحسب لوحده: بعد يوم، 3 أيام، أسبوع، أسبوعين، شهر، شهرين، 4 شهور.",
+ settingsTitle:"الإعدادات", setLang:"اللغة", setAbout:"عن التطبيق", setData:"البيانات",
+ aboutText:"متابعة الورد اليومي: صفحتك، جزءك، خطة الختمة، وحفظك. التطبيق مافيهوش نص قرآن؛ أرقام الصفحات على مصحف المدينة (604 صفحة).",
+ tNeedPage:"اكتب رقم الصفحة اللي وقفت عندها", tBothPages:"اكتب الصفحتين", tRange:"الصفحات من 1 لـ 604",
+ tEndAfter:"صفحة النهاية لازم تكون بعد البداية", tSaved:"تم الحفظ — {n}", tWriteMemo:"اكتب اللي حفظته",
+ tMemoSaved:"تم — أول مراجعة بعد يوم", tDeleted:"تم الحذف", tRestored:"تم استرجاع البيانات",
+ tBadFile:"الملف مش صالح", tNoSave:"المتصفح مش بيحفظ — اعمل نسخة احتياطية",
+ cRestore:"هيتم استبدال كل البيانات اللي على الموبايل بالملف ده. تكمل؟", cDelMemo:"تحذف الحفظ ده؟"
+},
+en:{
+ appTitle:"Quran Reading Tracker", pickTitle:"Choose your language", pickSub:"You can change it later in Settings",
+ navHome:"Home", navLog:"Log", navPlan:"Plan", navJuz:"Juz", navMemo:"Memorise",
+ heroOf:"of {T} pages", emptyLog:"no reading logged yet",
+ chipJuz:"Juz {n}", chipJuzNone:"Juz —", chipSuraNone:"Surah —",
+ noPlan:"Set your finish date in Plan to see your daily target",
+ badDate:"The finish date must come after your start date",
+ ahead:"Ahead by {d} · read {n} today", behind:"Behind by {d} · read {n} today", onTime:"Right on schedule · read {n} today",
+ btnLogToday:"+ Log today's reading",
+ statToday:"Pages today", statStreak:"Longest streak", statTotal:"Total pages",
+ secReviews:"Memorisation reviews", dueToday:" · due today ({n})",
+ emptyMemoHome:"No memorisation yet · add it in Memorise",
+ secBackup:"Backup", btnBackup:"Save a copy", btnRestore:"Restore",
+ footNote:"Your data stays on this device. No internet connection is used.",
+ footHow:"Add it to your home screen from your browser menu: “Add to Home screen”.",
+ quickTitle:"Log today's reading", fromPage:"From page", toPage:"To page", toPagePh:"Page you stopped at",
+ orTap:"Or tap a number of pages:", onePage:"1 page", fivePages:"5 pages", tenPages:"10 pages",
+ save:"Save", back:"Back",
+ statLast:"Last page reached", addDay:"Add a day", date:"Date", type:"Type",
+ typeRead:"Reading", typeReview:"Revision", typeMemo:"Memorisation", typeListen:"Listening",
+ noteOpt:"Note (optional)", notePh:"e.g. after Fajr", add:"Add",
+ loggedDays:"Logged days ({n})", emptyDays:"No days logged yet", range:"{a} to {b}", cDelDay:"Delete this day?",
+ planQ:"When do you want to finish?", endNone:"No date chosen yet", endIs:"Finish: {d}",
+ m1:"1 month", m2:"2 months", m3:"3 months", m6:"6 months", y1:"1 year",
+ planEmpty:"Pick a date and I'll work out how much to read each day.",
+ statNeed:"Pages per day", statDaysLeft:"Days left", statPagesLeft:"Pages left",
+ statShould:"Should be at", statPerDayStart:"Pages a day from page one", statDiff:"Difference from plan",
+ diffAhead:"Ahead {n}", diffBehind:"Behind {n}", diffOn:"On schedule",
+ hintStarted:"Started on {d} · this number updates itself.",
+ juzReached:"Reached page", juzPct:"of the Quran", juzCurrent:"Current juz",
+ addMemo:"Add memorisation", whatMemo:"What you memorised", whatMemoPh:"e.g. Surah Al-Mulk 1-5",
+ memosSec:"Memorisation and review ({n})", emptyMemo:"No memorisation yet",
+ memorisedOn:"Memorised {d}", nextReview:"Next review {d}",
+ stDone:"All reviews done", stDue:"Due today", stLate:"Overdue {d}", stSoon:"In {d}", btnDone:"Done",
+ memoHint:"Each tap on Done moves to the next stage, and the next date is worked out for you: 1 day, 3 days, 1 week, 2 weeks, 1 month, 2 months, 4 months.",
+ settingsTitle:"Settings", setLang:"Language", setAbout:"About", setData:"Data",
+ aboutText:"A tracker for your daily Quran reading: your page, your juz, your khatma plan and your memorisation. It contains no Quran text; page numbers follow the Madinah mushaf (604 pages).",
+ tNeedPage:"Enter the page you stopped at", tBothPages:"Enter both pages", tRange:"Pages run from 1 to 604",
+ tEndAfter:"The end page must come after the start page", tSaved:"Saved — {n}", tWriteMemo:"Write what you memorised",
+ tMemoSaved:"Saved — first review in 1 day", tDeleted:"Deleted", tRestored:"Data restored",
+ tBadFile:"That file isn't valid", tNoSave:"This browser isn't saving — make a backup",
+ cRestore:"This replaces everything saved on this device with that file. Continue?", cDelMemo:"Delete this memorisation?",
+ unitPageOne:"page", unitPageOther:"pages", unitDayOne:"day", unitDayOther:"days"
+},
+fr:{
+ appTitle:"Suivi de lecture du Coran", pickTitle:"Choisissez votre langue", pickSub:"Vous pourrez la changer dans les réglages",
+ navHome:"Accueil", navLog:"Journal", navPlan:"Plan", navJuz:"Juz", navMemo:"Mémorisation",
+ heroOf:"sur {T} pages", emptyLog:"aucune lecture enregistrée",
+ chipJuz:"Juz {n}", chipJuzNone:"Juz —", chipSuraNone:"Sourate —",
+ noPlan:"Choisissez une date de fin dans Plan pour voir votre objectif quotidien",
+ badDate:"La date de fin doit être après votre date de début",
+ ahead:"En avance de {d} · lisez {n} aujourd'hui", behind:"En retard de {d} · lisez {n} aujourd'hui", onTime:"Pile dans les temps · lisez {n} aujourd'hui",
+ btnLogToday:"+ Noter la lecture du jour",
+ statToday:"Pages aujourd'hui", statStreak:"Meilleure série", statTotal:"Total des pages",
+ secReviews:"Révisions de mémorisation", dueToday:" · à faire aujourd'hui ({n})",
+ emptyMemoHome:"Aucune mémorisation · ajoutez-la dans Mémorisation",
+ secBackup:"Sauvegarde", btnBackup:"Enregistrer une copie", btnRestore:"Restaurer",
+ footNote:"Vos données restent sur cet appareil. Aucune connexion internet n'est utilisée.",
+ footHow:"Ajoutez-le à l'écran d'accueil depuis le menu du navigateur : « Ajouter à l'écran d'accueil ».",
+ quickTitle:"Noter la lecture du jour", fromPage:"De la page", toPage:"À la page", toPagePh:"Page où vous vous êtes arrêté",
+ orTap:"Ou touchez un nombre de pages :", onePage:"1 page", fivePages:"5 pages", tenPages:"10 pages",
+ save:"Enregistrer", back:"Retour",
+ statLast:"Dernière page atteinte", addDay:"Ajouter un jour", date:"Date", type:"Type",
+ typeRead:"Lecture", typeReview:"Révision", typeMemo:"Mémorisation", typeListen:"Écoute",
+ noteOpt:"Note (facultatif)", notePh:"ex. après la prière de l'aube", add:"Ajouter",
+ loggedDays:"Jours enregistrés ({n})", emptyDays:"Aucun jour enregistré", range:"de {a} à {b}", cDelDay:"Supprimer ce jour ?",
+ planQ:"Quand voulez-vous terminer ?", endNone:"Aucune date choisie", endIs:"Fin : {d}",
+ m1:"1 mois", m2:"2 mois", m3:"3 mois", m6:"6 mois", y1:"1 an",
+ planEmpty:"Choisissez une date et je calcule la lecture de chaque jour.",
+ statNeed:"Pages par jour", statDaysLeft:"Jours restants", statPagesLeft:"Pages restantes",
+ statShould:"Vous devriez être à", statPerDayStart:"Pages par jour depuis la première page", statDiff:"Écart avec le plan",
+ diffAhead:"Avance {n}", diffBehind:"Retard {n}", diffOn:"Dans les temps",
+ hintStarted:"Commencé le {d} · ce chiffre se met à jour tout seul.",
+ juzReached:"Page atteinte", juzPct:"du Coran", juzCurrent:"Juz actuel",
+ addMemo:"Ajouter une mémorisation", whatMemo:"Ce que vous avez mémorisé", whatMemoPh:"ex. sourate Al-Mulk 1-5",
+ memosSec:"Mémorisation et révision ({n})", emptyMemo:"Aucune mémorisation",
+ memorisedOn:"Mémorisé le {d}", nextReview:"Prochaine révision le {d}",
+ stDone:"Révisions terminées", stDue:"À réviser aujourd'hui", stLate:"En retard de {d}", stSoon:"Dans {d}", btnDone:"Fait",
+ memoHint:"Chaque appui sur Fait passe à l'étape suivante, et la date se calcule toute seule : 1 jour, 3 jours, 1 semaine, 2 semaines, 1 mois, 2 mois, 4 mois.",
+ settingsTitle:"Réglages", setLang:"Langue", setAbout:"À propos", setData:"Données",
+ aboutText:"Un suivi de votre lecture quotidienne du Coran : votre page, votre juz, votre plan de khatma et votre mémorisation. L'application ne contient aucun texte coranique ; les numéros de page suivent le mushaf de Médine (604 pages).",
+ tNeedPage:"Indiquez la page où vous vous êtes arrêté", tBothPages:"Indiquez les deux pages", tRange:"Les pages vont de 1 à 604",
+ tEndAfter:"La page de fin doit suivre celle du début", tSaved:"Enregistré — {n}", tWriteMemo:"Indiquez ce que vous avez mémorisé",
+ tMemoSaved:"Enregistré — première révision dans 1 jour", tDeleted:"Supprimé", tRestored:"Données restaurées",
+ tBadFile:"Ce fichier n'est pas valide", tNoSave:"Ce navigateur n'enregistre pas — faites une sauvegarde",
+ cRestore:"Ceci remplace toutes les données de cet appareil par ce fichier. Continuer ?", cDelMemo:"Supprimer cette mémorisation ?",
+ unitPageOne:"page", unitPageOther:"pages", unitDayOne:"jour", unitDayOther:"jours"
+},
+es:{
+ appTitle:"Seguimiento de lectura del Corán", pickTitle:"Elige tu idioma", pickSub:"Puedes cambiarlo después en Ajustes",
+ navHome:"Inicio", navLog:"Registro", navPlan:"Plan", navJuz:"Yuz", navMemo:"Memorización",
+ heroOf:"de {T} páginas", emptyLog:"sin lectura registrada",
+ chipJuz:"Yuz {n}", chipJuzNone:"Yuz —", chipSuraNone:"Sura —",
+ noPlan:"Elige la fecha de fin en Plan para ver tu objetivo diario",
+ badDate:"La fecha de fin debe ser posterior a la de inicio",
+ ahead:"Vas {d} por delante · lee {n} hoy", behind:"Vas {d} por detrás · lee {n} hoy", onTime:"Justo a tiempo · lee {n} hoy",
+ btnLogToday:"+ Registrar la lectura de hoy",
+ statToday:"Páginas hoy", statStreak:"Mejor racha", statTotal:"Páginas en total",
+ secReviews:"Repasos de memorización", dueToday:" · para hoy ({n})",
+ emptyMemoHome:"Aún no hay memorización · añádela en Memorización",
+ secBackup:"Copia de seguridad", btnBackup:"Guardar una copia", btnRestore:"Restaurar",
+ footNote:"Tus datos se guardan en este dispositivo. Sin conexión a internet.",
+ footHow:"Añádelo a tu pantalla de inicio desde el menú del navegador: «Añadir a pantalla de inicio».",
+ quickTitle:"Registrar la lectura de hoy", fromPage:"Desde la página", toPage:"Hasta la página", toPagePh:"Página donde te quedaste",
+ orTap:"O toca un número de páginas:", onePage:"1 página", fivePages:"5 páginas", tenPages:"10 páginas",
+ save:"Guardar", back:"Volver",
+ statLast:"Última página alcanzada", addDay:"Añadir un día", date:"Fecha", type:"Tipo",
+ typeRead:"Lectura", typeReview:"Repaso", typeMemo:"Memorización", typeListen:"Escucha",
+ noteOpt:"Nota (opcional)", notePh:"p. ej. después del Fayr", add:"Añadir",
+ loggedDays:"Días registrados ({n})", emptyDays:"Aún no hay días registrados", range:"de {a} a {b}", cDelDay:"¿Eliminar este día?",
+ planQ:"¿Cuándo quieres terminar?", endNone:"Aún sin fecha", endIs:"Fin: {d}",
+ m1:"1 mes", m2:"2 meses", m3:"3 meses", m6:"6 meses", y1:"1 año",
+ planEmpty:"Elige una fecha y calculo cuánto leer cada día.",
+ statNeed:"Páginas al día", statDaysLeft:"Días restantes", statPagesLeft:"Páginas restantes",
+ statShould:"Deberías ir por", statPerDayStart:"Páginas al día desde la página uno", statDiff:"Diferencia con el plan",
+ diffAhead:"Ventaja {n}", diffBehind:"Retraso {n}", diffOn:"A tiempo",
+ hintStarted:"Empezaste el {d} · este número se actualiza solo.",
+ juzReached:"Página alcanzada", juzPct:"del Corán", juzCurrent:"Yuz actual",
+ addMemo:"Añadir memorización", whatMemo:"Lo que memorizaste", whatMemoPh:"p. ej. sura Al-Mulk 1-5",
+ memosSec:"Memorización y repaso ({n})", emptyMemo:"Aún sin memorización",
+ memorisedOn:"Memorizado el {d}", nextReview:"Próximo repaso el {d}",
+ stDone:"Repasos completados", stDue:"Para hoy", stLate:"Atrasado {d}", stSoon:"En {d}", btnDone:"Hecho",
+ memoHint:"Cada vez que tocas Hecho pasa a la etapa siguiente y la fecha se calcula sola: 1 día, 3 días, 1 semana, 2 semanas, 1 mes, 2 meses, 4 meses.",
+ settingsTitle:"Ajustes", setLang:"Idioma", setAbout:"Acerca de", setData:"Datos",
+ aboutText:"Un seguimiento de tu lectura diaria del Corán: tu página, tu yuz, tu plan de jatma y tu memorización. No contiene texto coránico; los números de página siguen el mushaf de Medina (604 páginas).",
+ tNeedPage:"Escribe la página donde te quedaste", tBothPages:"Escribe las dos páginas", tRange:"Las páginas van de 1 a 604",
+ tEndAfter:"La página final debe ir después de la inicial", tSaved:"Guardado — {n}", tWriteMemo:"Escribe lo que memorizaste",
+ tMemoSaved:"Guardado — primer repaso en 1 día", tDeleted:"Eliminado", tRestored:"Datos restaurados",
+ tBadFile:"Ese archivo no es válido", tNoSave:"Este navegador no guarda — haz una copia",
+ cRestore:"Esto reemplaza todos los datos de este dispositivo con ese archivo. ¿Continuar?", cDelMemo:"¿Eliminar esta memorización?",
+ unitPageOne:"página", unitPageOther:"páginas", unitDayOne:"día", unitDayOther:"días"
+},
+tr:{
+ appTitle:"Kur'an Okuma Takibi", pickTitle:"Dilini seç", pickSub:"Daha sonra Ayarlar'dan değiştirebilirsin",
+ navHome:"Ana sayfa", navLog:"Kayıt", navPlan:"Plan", navJuz:"Cüz", navMemo:"Ezber",
+ heroOf:"{T} sayfadan", emptyLog:"henüz kayıt yok",
+ chipJuz:"Cüz {n}", chipJuzNone:"Cüz —", chipSuraNone:"Sure —",
+ noPlan:"Günlük hedefini görmek için Plan'da bitiş tarihini seç",
+ badDate:"Bitiş tarihi başlangıçtan sonra olmalı",
+ ahead:"{d} öndesin · bugün {n} oku", behind:"{d} geridesin · bugün {n} oku", onTime:"Tam zamanında · bugün {n} oku",
+ btnLogToday:"+ Bugünkü okumayı kaydet",
+ statToday:"Bugünkü sayfa", statStreak:"En uzun seri", statTotal:"Toplam sayfa",
+ secReviews:"Ezber tekrarları", dueToday:" · bugün ({n})",
+ emptyMemoHome:"Henüz ezber yok · Ezber'den ekle",
+ secBackup:"Yedekleme", btnBackup:"Bir kopya kaydet", btnRestore:"Geri yükle",
+ footNote:"Verilerin bu cihazda kalır. İnternet bağlantısı kullanılmaz.",
+ footHow:"Ana ekrana ekle: tarayıcı menüsünden “Ana ekrana ekle”yi seç.",
+ quickTitle:"Bugünkü okumayı kaydet", fromPage:"Başlangıç sayfası", toPage:"Bitiş sayfası", toPagePh:"Kaldığın sayfa",
+ orTap:"Ya da sayfa sayısına dokun:", onePage:"1 sayfa", fivePages:"5 sayfa", tenPages:"10 sayfa",
+ save:"Kaydet", back:"Geri",
+ statLast:"Ulaşılan son sayfa", addDay:"Gün ekle", date:"Tarih", type:"Tür",
+ typeRead:"Okuma", typeReview:"Tekrar", typeMemo:"Ezber", typeListen:"Dinleme",
+ noteOpt:"Not (isteğe bağlı)", notePh:"örn. sabah namazından sonra", add:"Ekle",
+ loggedDays:"Kayıtlı günler ({n})", emptyDays:"Henüz gün kaydı yok", range:"{a}–{b}", cDelDay:"Bu gün silinsin mi?",
+ planQ:"Ne zaman bitirmek istiyorsun?", endNone:"Henüz tarih seçilmedi", endIs:"Bitiş: {d}",
+ m1:"1 ay", m2:"2 ay", m3:"3 ay", m6:"6 ay", y1:"1 yıl",
+ planEmpty:"Bir tarih seç, her gün ne kadar okuyacağını hesaplayayım.",
+ statNeed:"Günlük sayfa", statDaysLeft:"Kalan gün", statPagesLeft:"Kalan sayfa",
+ statShould:"Ulaşman gereken", statPerDayStart:"Baştan başlarsan günlük sayfa", statDiff:"Plana göre fark",
+ diffAhead:"{n} önde", diffBehind:"{n} geride", diffOn:"Zamanında",
+ hintStarted:"{d} tarihinde başladın · bu sayı kendiliğinden güncellenir.",
+ juzReached:"Ulaşılan sayfa", juzPct:"Kur'an'ın", juzCurrent:"Mevcut cüz",
+ addMemo:"Yeni ezber ekle", whatMemo:"Ezberlediğin", whatMemoPh:"örn. Mülk suresi 1-5",
+ memosSec:"Ezber ve tekrar ({n})", emptyMemo:"Henüz ezber yok",
+ memorisedOn:"Ezber: {d}", nextReview:"Sonraki tekrar {d}",
+ stDone:"Tekrarlar bitti", stDue:"Bugün", stLate:"{d} gecikti", stSoon:"{d} sonra", btnDone:"Bitti",
+ memoHint:"Her “Bitti”ye bastığında bir sonraki aşamaya geçer ve sonraki tarih kendiliğinden hesaplanır: 1 gün, 3 gün, 1 hafta, 2 hafta, 1 ay, 2 ay, 4 ay.",
+ settingsTitle:"Ayarlar", setLang:"Dil", setAbout:"Hakkında", setData:"Veriler",
+ aboutText:"Günlük Kur'an okumanı takip eder: sayfan, cüzün, hatim planın ve ezberin. İçinde Kur'an metni yoktur; sayfa numaraları Medine mushafına (604 sayfa) göredir.",
+ tNeedPage:"Kaldığın sayfayı gir", tBothPages:"İki sayfayı da gir", tRange:"Sayfalar 1–604 arasında",
+ tEndAfter:"Bitiş sayfası başlangıçtan sonra olmalı", tSaved:"Kaydedildi — {n}", tWriteMemo:"Ezberlediğini yaz",
+ tMemoSaved:"Kaydedildi — ilk tekrar 1 gün sonra", tDeleted:"Silindi", tRestored:"Veriler geri yüklendi",
+ tBadFile:"Bu dosya geçerli değil", tNoSave:"Bu tarayıcı kaydetmiyor — yedek al",
+ cRestore:"Bu, cihazdaki tüm verileri bu dosyayla değiştirir. Devam?", cDelMemo:"Bu ezber silinsin mi?",
+ unitPage:"sayfa", unitDay:"gün"
+},
+id:{
+ appTitle:"Pelacak Bacaan Al-Qur'an", pickTitle:"Pilih bahasa", pickSub:"Kamu bisa mengubahnya nanti di Pengaturan",
+ navHome:"Beranda", navLog:"Catatan", navPlan:"Rencana", navJuz:"Juz", navMemo:"Hafalan",
+ heroOf:"dari {T} halaman", emptyLog:"belum ada bacaan tercatat",
+ chipJuz:"Juz {n}", chipJuzNone:"Juz —", chipSuraNone:"Surah —",
+ noPlan:"Tetapkan tanggal selesai di Rencana untuk melihat target harianmu",
+ badDate:"Tanggal selesai harus setelah tanggal mulai",
+ ahead:"Lebih {d} · baca {n} hari ini", behind:"Tertinggal {d} · baca {n} hari ini", onTime:"Tepat sesuai jadwal · baca {n} hari ini",
+ btnLogToday:"+ Catat bacaan hari ini",
+ statToday:"Halaman hari ini", statStreak:"Rentetan terpanjang", statTotal:"Total halaman",
+ secReviews:"Ulangan hafalan", dueToday:" · untuk hari ini ({n})",
+ emptyMemoHome:"Belum ada hafalan · tambahkan di Hafalan",
+ secBackup:"Cadangan", btnBackup:"Simpan salinan", btnRestore:"Pulihkan",
+ footNote:"Datamu tersimpan di perangkat ini. Tanpa koneksi internet.",
+ footHow:"Tambahkan ke layar utama lewat menu peramban: “Tambahkan ke layar utama”.",
+ quickTitle:"Catat bacaan hari ini", fromPage:"Dari halaman", toPage:"Sampai halaman", toPagePh:"Halaman tempat kamu berhenti",
+ orTap:"Atau ketuk jumlah halaman:", onePage:"1 halaman", fivePages:"5 halaman", tenPages:"10 halaman",
+ save:"Simpan", back:"Kembali",
+ statLast:"Halaman terakhir", addDay:"Tambah hari", date:"Tanggal", type:"Jenis",
+ typeRead:"Bacaan", typeReview:"Ulangan", typeMemo:"Hafalan", typeListen:"Mendengarkan",
+ noteOpt:"Catatan (opsional)", notePh:"mis. setelah Subuh", add:"Tambah",
+ loggedDays:"Hari tercatat ({n})", emptyDays:"Belum ada hari tercatat", range:"{a} sampai {b}", cDelDay:"Hapus hari ini?",
+ planQ:"Kapan kamu ingin selesai?", endNone:"Belum ada tanggal", endIs:"Selesai: {d}",
+ m1:"1 bulan", m2:"2 bulan", m3:"3 bulan", m6:"6 bulan", y1:"1 tahun",
+ planEmpty:"Pilih tanggal, nanti kuhitung bacaan tiap harinya.",
+ statNeed:"Halaman per hari", statDaysLeft:"Hari tersisa", statPagesLeft:"Halaman tersisa",
+ statShould:"Seharusnya sudah di", statPerDayStart:"Halaman per hari dari awal", statDiff:"Selisih dari rencana",
+ diffAhead:"Lebih {n}", diffBehind:"Tertinggal {n}", diffOn:"Sesuai jadwal",
+ hintStarted:"Mulai {d} · angka ini diperbarui otomatis.",
+ juzReached:"Halaman tercapai", juzPct:"dari Al-Qur'an", juzCurrent:"Juz saat ini",
+ addMemo:"Tambah hafalan", whatMemo:"Yang kamu hafal", whatMemoPh:"mis. surah Al-Mulk 1-5",
+ memosSec:"Hafalan dan ulangan ({n})", emptyMemo:"Belum ada hafalan",
+ memorisedOn:"Dihafal {d}", nextReview:"Ulangan berikutnya {d}",
+ stDone:"Semua ulangan selesai", stDue:"Untuk hari ini", stLate:"Terlambat {d}", stSoon:"{d} lagi", btnDone:"Selesai",
+ memoHint:"Setiap ketuk Selesai naik ke tahap berikutnya, dan tanggalnya dihitung otomatis: 1 hari, 3 hari, 1 minggu, 2 minggu, 1 bulan, 2 bulan, 4 bulan.",
+ settingsTitle:"Pengaturan", setLang:"Bahasa", setAbout:"Tentang", setData:"Data",
+ aboutText:"Pelacak bacaan Al-Qur'an harianmu: halamanmu, juzmu, rencana khatam, dan hafalanmu. Tidak memuat teks Al-Qur'an; nomor halaman mengikuti mushaf Madinah (604 halaman).",
+ tNeedPage:"Masukkan halaman tempat kamu berhenti", tBothPages:"Masukkan kedua halaman", tRange:"Halaman 1 sampai 604",
+ tEndAfter:"Halaman akhir harus setelah halaman awal", tSaved:"Tersimpan — {n}", tWriteMemo:"Tulis yang kamu hafal",
+ tMemoSaved:"Tersimpan — ulangan pertama 1 hari lagi", tDeleted:"Dihapus", tRestored:"Data dipulihkan",
+ tBadFile:"Berkas itu tidak valid", tNoSave:"Peramban ini tidak menyimpan — buat cadangan",
+ cRestore:"Ini mengganti semua data di perangkat dengan berkas itu. Lanjut?", cDelMemo:"Hapus hafalan ini?",
+ unitPage:"halaman", unitDay:"hari"
+}
+};
+
+var lang='ar';
+function L(){return LANGS.filter(function(x){return x.code===lang})[0]||LANGS[0]}
+function t(k){var d=DICT[lang]||DICT.en;var v=d[k];if(v==null)v=DICT.en[k];return v==null?k:v}
+function fill(s,map){return String(s).replace(/\{(\w+)\}/g,function(m,g){return map[g]==null?m:map[g]})}
+function plural(kind,n){
+  if(lang==='ar'){return kind==='page'?pagesPhraseAr(n):daysPhraseAr(n)}
+  var d=DICT[lang]||DICT.en;
+  if(d['unit'+cap(kind)])return n+' '+d['unit'+cap(kind)];
+  return n+' '+(n===1?d['unit'+cap(kind)+'One']:d['unit'+cap(kind)+'Other']);
+}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function pagesPhraseAr(n){if(n===1)return 'صفحة واحدة';if(n===2)return 'صفحتين';if(n<=10)return n+' صفحات';return n+' صفحة'}
+function daysPhraseAr(n){if(n===1)return 'يوم واحد';if(n===2)return 'يومين';if(n<=10)return n+' أيام';return n+' يومًا'}
+function fmtDate(iso){
+  if(!iso)return '—';
+  var p=iso.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);
+  try{return new Intl.DateTimeFormat(L().locale,{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return iso}
+}
+function fmtWeekday(iso){
+  var p=iso.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);
+  try{return new Intl.DateTimeFormat(L().locale,{weekday:'long'}).format(d)}catch(e){return ''}
+}
+function surahName(i){return lang==='ar'?SURAHS[i][1]:SURAHS[i][2]}
+var KEY='wird_ml_v1';
 var OFFS=[1,3,7,14,30,60,120];
-var state={log:[],end:'',memo:[]};
+var state={lang:'',log:[],end:'',memo:[]};
 var storageOK=true;
 var tab='home', quick=false;
+var view=document.getElementById('view');
+var toastEl=document.getElementById('toast');
+var toastT=null;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2600)}
 
 function pad(n){return n<10?'0'+n:''+n}
 function todayISO(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function toDate(iso){var p=(iso||'').split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function fromDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-function fmt(iso){if(!iso)return '—';var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
-var AR_MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-function fmtAr(iso){if(!iso)return '—';var p=iso.split('-');return parseInt(p[2],10)+' '+AR_MON[parseInt(p[1],10)-1]+' '+p[0]}
 function addDays(iso,n){var d=toDate(iso);d.setDate(d.getDate()+n);return fromDate(d)}
 function diffDays(a,b){return Math.round((toDate(b)-toDate(a))/86400000)}
-function weekday(iso){return ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][toDate(iso).getDay()]}
-function ar(n,one,two,few,many){if(n===1)return one;if(n===2)return two;if(n<=10)return n+' '+few;return n+' '+many}
-function pagesPhrase(n){return ar(n,'صفحة واحدة','صفحتين','صفحات','صفحة')}
-function daysPhrase(n){return ar(n,'يوم واحد','يومين','أيام','يومًا')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pagesPhrase(n){return plural('page',n)}
+function daysPhrase(n){return plural('day',n)}
 
 function load(){
   try{
     var s=localStorage.getItem(KEY);
-    if(s){var o=JSON.parse(s);state={log:o.log||[],end:o.end||'',memo:o.memo||[]};}
+    if(s){var o=JSON.parse(s);state={lang:o.lang||'',log:o.log||[],end:o.end||'',memo:o.memo||[]};}
   }catch(e){storageOK=false}
+  if(state.lang)lang=state.lang;
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 }
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(state));}
-  catch(e){storageOK=false;toast('المتصفح مش بيحفظ — اعمل نسخة احتياطية');}
+  catch(e){storageOK=false;toast(t('tNoSave'));}
 }
 
 function sortedLog(){return state.log.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0})}
@@ -252,13 +581,13 @@ function pagesOn(iso){return state.log.filter(function(e){return e.d===iso}).red
 function startDate(){var l=sortedLog();return l.length?l[0].d:todayISO()}
 
 function plan(){
-  var start=startDate(),end=state.end,cur=curPage(),t=todayISO();
+  var start=startDate(),end=state.end,cur=curPage(),tday=todayISO();
   var o={start:start,end:end,cur:cur,left:Math.max(0,TOTAL-cur)};
   o.days=end?diffDays(start,end)+1:0;
-  o.leftDays=end?Math.max(0,diffDays(t,end)+1):0;
+  o.leftDays=end?Math.max(0,diffDays(tday,end)+1):0;
   o.perDay=o.days?Math.ceil(TOTAL/o.days):0;
   o.need=end?(o.leftDays===0?o.left:Math.ceil(o.left/o.leftDays)):0;
-  o.due=(end&&o.days)?Math.ceil(TOTAL*Math.min(1,Math.max(0,diffDays(start,t)+1)/o.days)):0;
+  o.due=(end&&o.days)?Math.ceil(TOTAL*Math.min(1,Math.max(0,diffDays(start,tday)+1)/o.days)):0;
   o.diff=end?cur-o.due:0;
   return o;
 }
@@ -278,13 +607,13 @@ function streak(){
 
 function memoInfo(m){
   var st=+m.stage||0;
-  if(st>=7)return {done:true,next:null,status:'خلصت مراجعاته',cls:'ok',n:0};
+  if(st>=7)return {done:true,next:null,status:t('stDone'),cls:'ok',n:0};
   var next=addDays(m.d,OFFS[st]);
   var n=diffDays(todayISO(),next);
   var status,cls;
-  if(n<0){status='متأخر '+daysPhrase(-n);cls='late'}
-  else if(n===0){status='مستحق النهاردة';cls='due';}
-  else{status='بعد '+daysPhrase(n);cls=''}
+  if(n<0){status=fill(t('stLate'),{d:daysPhrase(-n)});cls='late'}
+  else if(n===0){status=t('stDue');cls='due'}
+  else{status=fill(t('stSoon'),{d:daysPhrase(n)});cls=''}
   return {done:false,next:next,n:n,status:status,cls:cls};
 }
 function memoSort(){
@@ -296,19 +625,15 @@ function memoSort(){
 }
 function dueCount(){return state.memo.filter(function(m){var i=memoInfo(m);return !i.done&&i.n<=0}).length}
 function juzIndex(p){var i=0;for(var k=0;k<30;k++){if(p>=JUZ[k])i=k}return i}
-function surahIndex(p){var i=0;for(var k=0;k<SURAHS.length;k++){if(p>=SURAHS[k][2])i=k}return i}
-var view=document.getElementById('view');
-var toastEl=document.getElementById('toast');
-var toastT=null;
-function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2400)}
+function surahIndex(p){var i=0;for(var k=0;k<SURAHS.length;k++){if(p>=SURAHS[k][3])i=k}return i}
 
 function statusLine(){
   var p=plan();
-  if(!p.end)return {cls:'flat',txt:'اختار تاريخ الختمة من «الخطة» عشان تعرف المطلوب منك كل يوم'};
-  if(p.days<1)return {cls:'late',txt:'تاريخ الختمة لازم يكون بعد تاريخ البداية'};
-  if(p.diff>0)return {cls:'ahead',txt:'متقدم بـ '+pagesPhrase(p.diff)+' · كمّل '+pagesPhrase(p.need)+' النهاردة'};
-  if(p.diff<0)return {cls:'late',txt:'متأخر بـ '+pagesPhrase(-p.diff)+' · اقرأ '+pagesPhrase(p.need)+' النهاردة'};
-  return {cls:'flat',txt:'في الميعاد بالظبط · اقرأ '+pagesPhrase(p.need)+' النهاردة'};
+  if(!p.end)return {cls:'flat',txt:t('noPlan')};
+  if(p.days<1)return {cls:'late',txt:t('badDate')};
+  if(p.diff>0)return {cls:'ahead',txt:fill(t('ahead'),{d:pagesPhrase(p.diff),n:pagesPhrase(p.need)})};
+  if(p.diff<0)return {cls:'late',txt:fill(t('behind'),{d:pagesPhrase(-p.diff),n:pagesPhrase(p.need)})};
+  return {cls:'flat',txt:fill(t('onTime'),{n:pagesPhrase(p.need)})};
 }
 
 function homeHTML(){
@@ -319,30 +644,30 @@ function homeHTML(){
   var h='';
   h+='<div class="card hero">';
   h+='<div class="big">'+(cur?cur:'0')+'</div>';
-  h+='<div class="of">من '+TOTAL+' صفحة'+(cur?'':' · لسه مفيش ورد مسجّل')+'</div>';
+  h+='<div class="of">'+fill(t('heroOf'),{T:TOTAL})+(cur?'':' · '+t('emptyLog'))+'</div>';
   h+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
-  h+='<div class="chips"><span class="chip">'+(cur?'الجزء '+(ji+1):'الجزء —')+'</span><span class="chip">'+(cur?esc(SURAHS[si][1]):'السورة —')+'</span><span class="chip">'+pct+'%</span></div>';
+  h+='<div class="chips"><span class="chip">'+(cur?fill(t('chipJuz'),{n:ji+1}):t('chipJuzNone'))+'</span><span class="chip">'+(cur?esc(surahName(si)):t('chipSuraNone'))+'</span><span class="chip">'+pct+'%</span></div>';
   h+='<div class="msg '+st.cls+'">'+st.txt+'</div>';
   h+='</div>';
-  h+='<button class="btn gold" data-act="quick" style="font-size:18px;padding:17px">+ سجّل ورد النهاردة</button>';
+  h+='<button class="btn gold" data-act="quick" style="font-size:18px;padding:17px">'+t('btnLogToday')+'</button>';
   h+='<div class="grid3" style="margin-top:12px">';
-  h+='<div class="stat"><b>'+today+'</b><span>صفحات النهاردة</span></div>';
-  h+='<div class="stat"><b>'+s.best+'</b><span>أطول سلسلة</span></div>';
-  h+='<div class="stat"><b>'+totalPages()+'</b><span>إجمالي الصفحات</span></div>';
+  h+='<div class="stat"><b>'+today+'</b><span>'+t('statToday')+'</span></div>';
+  h+='<div class="stat"><b>'+s.best+'</b><span>'+t('statStreak')+'</span></div>';
+  h+='<div class="stat"><b>'+totalPages()+'</b><span>'+t('statTotal')+'</span></div>';
   h+='</div>';
-  h+='<h2 class="sec">مراجعات الحفظ'+(due.length?' · مستحق النهاردة ('+due.length+')':'')+'</h2>';
+  h+='<h2 class="sec">'+t('secReviews')+(due.length?fill(t('dueToday'),{n:due.length}):'')+'</h2>';
   h+='<div class="card tight">';
-  if(!due.length&&!soon.length){h+='<div class="empty">لسه مفيش حفظ مسجّل · سجّله من «الحفظ»</div>';}
+  if(!due.length&&!soon.length){h+='<div class="empty">'+t('emptyMemoHome')+'</div>';}
   else{
     var rows=due.concat(soon).slice(0,4);
     rows.forEach(function(r){var m=r[0],i=r[1];
-      h+='<div class="item"><div class="main"><div class="t1">'+esc(m.text)+'</div><div class="t2">'+fmtAr(i.next)+'</div></div><span class="badge '+i.cls+'">'+i.status+'</span></div>';});
+      h+='<div class="item"><div class="main"><div class="t1">'+esc(m.text)+'</div><div class="t2">'+fmtDate(i.next)+'</div></div><span class="badge '+i.cls+'">'+i.status+'</span></div>';});
   }
   h+='</div>';
-  h+='<h2 class="sec">نسخة احتياطية</h2>';
-  h+='<div class="row"><button class="btn ghost sm" data-act="backup">احفظ نسخة على الموبايل</button><button class="btn ghost sm" data-act="restore">استرجاع</button></div>';
+  h+='<h2 class="sec">'+t('secBackup')+'</h2>';
+  h+='<div class="row"><button class="btn ghost sm" data-act="backup">'+t('btnBackup')+'</button><button class="btn ghost sm" data-act="restore">'+t('btnRestore')+'</button></div>';
   h+='<input type="file" id="restoreFile" accept="application/json,.json" style="display:none">';
-  h+='<div class="foot">حروفي · محمد صبحى الفرماوي<br>البيانات محفوظة على الموبايل بس، ومفيش أي اتصال بالإنترنت.<br>أضفه للشاشة الرئيسية: من قائمة كروم (النقط التلاتة) اختار «إضافة إلى الشاشة الرئيسية».</div>';
+  h+='<div class="foot">حروفي · محمد صبحى الفرماوي<br>'+t('footNote')+'<br>'+t('footHow')+'</div>';
   return h;
 }
 
@@ -350,16 +675,16 @@ function quickHTML(){
   var cur=curPage(),from=cur+1;
   var h='';
   h+='<div class="card">';
-  h+='<h2 class="screen-title">سجّل ورد النهاردة</h2>';
-  h+='<div class="date2">'+weekday(todayISO())+' '+fmtAr(todayISO())+'</div>';
+  h+='<h2 class="screen-title">'+t('quickTitle')+'</h2>';
+  h+='<div class="date2">'+fmtWeekday(todayISO())+' '+fmtDate(todayISO())+'</div>';
   h+='<form id="qf">';
-  h+='<label class="f">من صفحة</label><input id="q_from" type="number" inputmode="numeric" min="1" max="604" value="'+from+'">';
-  h+='<label class="f">إلى صفحة</label><input id="q_to" type="number" inputmode="numeric" min="1" max="604" placeholder="اكتب رقم الصفحة اللي وقفت عندها">';
-  h+='<div class="hint">أو دوس على عدد الصفحات وخلاص:</div>';
-  h+='<div class="quickrow"><button type="button" class="btn ghost sm" data-act="fast" data-n="1">صفحة</button><button type="button" class="btn ghost sm" data-act="fast" data-n="5">5 صفحات</button><button type="button" class="btn ghost sm" data-act="fast" data-n="10">10 صفحات</button></div>';
-  h+='<button class="btn" type="submit">حفظ</button>';
+  h+='<label class="f">'+t('fromPage')+'</label><input id="q_from" type="number" inputmode="numeric" min="1" max="604" value="'+from+'">';
+  h+='<label class="f">'+t('toPage')+'</label><input id="q_to" type="number" inputmode="numeric" min="1" max="604" placeholder="'+t('toPagePh')+'">';
+  h+='<div class="hint">'+t('orTap')+'</div>';
+  h+='<div class="quickrow"><button type="button" class="btn ghost sm" data-act="fast" data-n="1">'+t('onePage')+'</button><button type="button" class="btn ghost sm" data-act="fast" data-n="5">'+t('fivePages')+'</button><button type="button" class="btn ghost sm" data-act="fast" data-n="10">'+t('tenPages')+'</button></div>';
+  h+='<button class="btn" type="submit">'+t('save')+'</button>';
   h+='</form>';
-  h+='<button class="btn ghost sm" data-act="back" style="margin-top:10px;width:100%">رجوع</button>';
+  h+='<button class="btn ghost sm" data-act="back" style="margin-top:10px;width:100%">'+t('back')+'</button>';
   h+='</div>';
   return h;
 }
@@ -368,22 +693,23 @@ function logHTML(){
   var l=state.log.map(function(e,i){return {e:e,i:i}}).sort(function(a,b){return a.e.d<b.e.d?1:a.e.d>b.e.d?-1:0});
   var tot=totalPages();
   var h='';
-  h+='<div class="card tight"><div class="row"><div class="stat" style="flex:1"><b>'+tot+'</b><span>إجمالي الصفحات</span></div><div class="stat" style="flex:1"><b>'+curPage()+'</b><span>آخر صفحة وصلت لها</span></div></div></div>';
+  h+='<div class="card tight"><div class="row"><div class="stat" style="flex:1"><b>'+tot+'</b><span>'+t('statTotal')+'</span></div><div class="stat" style="flex:1"><b>'+curPage()+'</b><span>'+t('statLast')+'</span></div></div></div>';
   h+='<div class="card">';
-  h+='<h2 class="sec" style="margin-top:0">إضافة يوم</h2>';
+  h+='<h2 class="sec" style="margin-top:0">'+t('addDay')+'</h2>';
   h+='<form id="lf">';
-  h+='<label class="f">التاريخ</label><input id="l_d" type="date" value="'+todayISO()+'">';
-  h+='<div class="row"><div style="flex:1"><label class="f">من صفحة</label><input id="l_from" type="number" inputmode="numeric" min="1" max="604" value="'+(curPage()+1)+'"></div><div style="flex:1"><label class="f">إلى صفحة</label><input id="l_to" type="number" inputmode="numeric" min="1" max="604"></div></div>';
-  h+='<label class="f">النوع</label><select id="l_type"><option>قراءة</option><option>مراجعة</option><option>حفظ</option><option>استماع</option></select>';
-  h+='<label class="f">ملاحظة (اختياري)</label><input id="l_note" type="text" placeholder="مثال: بعد الفجر">';
-  h+='<div style="height:12px"></div><button class="btn" type="submit">أضف</button>';
+  h+='<label class="f">'+t('date')+'</label><input id="l_d" type="date" value="'+todayISO()+'">';
+  h+='<div class="row"><div style="flex:1"><label class="f">'+t('fromPage')+'</label><input id="l_from" type="number" inputmode="numeric" min="1" max="604" value="'+(curPage()+1)+'"></div><div style="flex:1"><label class="f">'+t('toPage')+'</label><input id="l_to" type="number" inputmode="numeric" min="1" max="604"></div></div>';
+  h+='<label class="f">'+t('type')+'</label><select id="l_type"><option value="read">'+t('typeRead')+'</option><option value="review">'+t('typeReview')+'</option><option value="memo">'+t('typeMemo')+'</option><option value="listen">'+t('typeListen')+'</option></select>';
+  h+='<label class="f">'+t('noteOpt')+'</label><input id="l_note" type="text" placeholder="'+t('notePh')+'">';
+  h+='<div style="height:12px"></div><button class="btn" type="submit">'+t('add')+'</button>';
   h+='</form>';
   h+='</div>';
-  h+='<h2 class="sec">الأيام المسجّلة ('+l.length+')</h2>';
+  h+='<h2 class="sec">'+fill(t('loggedDays'),{n:l.length})+'</h2>';
   h+='<div class="card tight">';
-  if(!l.length)h+='<div class="empty">لسه مفيش أيام مسجّلة</div>';
+  if(!l.length)h+='<div class="empty">'+t('emptyDays')+'</div>';
   l.forEach(function(r){var e=r.e;
-    h+='<div class="item"><div class="main"><div class="t1">'+fmtAr(e.d)+' · '+e.from+' إلى '+e.to+' <span class="badge">'+(e.to-e.from+1)+' صفحة</span></div><div class="t2">'+weekday(e.d)+(e.type?' · '+esc(e.type):'')+(e.note?' · '+esc(e.note):'')+'</div></div><button class="del" data-act="del" data-i="'+r.i+'">✕</button></div>';
+    var tn=e.type?(DICT[lang]['type'+cap(e.type)]||e.type):'';
+    h+='<div class="item"><div class="main"><div class="t1">'+fmtDate(e.d)+' · '+fill(t('range'),{a:e.from,b:e.to})+' <span class="badge">'+pagesPhrase(e.to-e.from+1)+'</span></div><div class="t2">'+fmtWeekday(e.d)+(tn?' · '+esc(tn):'')+(e.note?' · '+esc(e.note):'')+'</div></div><button class="del" data-act="del" data-i="'+r.i+'">✕</button></div>';
   });
   h+='</div>';
   return h;
@@ -393,32 +719,30 @@ function planHTML(){
   var p=plan(),st=statusLine();
   var h='';
   h+='<div class="card">';
-  h+='<h2 class="sec" style="margin-top:0">عايز تختم امتى؟</h2>';
+  h+='<h2 class="sec" style="margin-top:0">'+t('planQ')+'</h2>';
   h+='<input id="planEnd" type="date" value="'+(state.end||'')+'">';
   h+='<div class="hint" id="endSpelled" style="margin-top:10px;font-size:17px">'+
-     (state.end?('الختمة يوم <b>'+fmtAr(state.end)+'</b>'):'لسه مختارتش تاريخ')+'</div>';
-  h+='<div class="row" style="margin-top:10px;flex-wrap:wrap">';
-  h+='</div>';
+     (state.end?fill(t('endIs'),{d:'<b>'+fmtDate(state.end)+'</b>'}):t('endNone'))+'</div>';
   h+='<div class="quickrow">';
-  [['شهر',30],['شهرين',60],['3 شهور',90],['6 شهور',180],['سنة',365]].forEach(function(q){
-    h+='<button class="btn ghost sm" data-act="end" data-d="'+q[1]+'">'+q[0]+'</button>';
+  [['m1',30],['m2',60],['m3',90],['m6',180],['y1',365]].forEach(function(q){
+    h+='<button class="btn ghost sm" data-act="end" data-d="'+q[1]+'">'+t(q[0])+'</button>';
   });
   h+='</div></div>';
   if(!p.end){
-    h+='<div class="card"><div class="empty">اختار تاريخ، وهحسب لك كل يوم تقرأ قد إيه.</div></div>';
+    h+='<div class="card"><div class="empty">'+t('planEmpty')+'</div></div>';
   }else{
     h+='<div class="card tight">';
     h+='<div class="msg '+st.cls+'" style="margin-top:0">'+st.txt+'</div>';
     h+='<div class="grid2" style="margin-top:12px">';
-    h+='<div class="stat"><b>'+p.need+'</b><span>مطلوب منك كل يوم</span></div>';
-    h+='<div class="stat"><b>'+p.leftDays+'</b><span>يوم باقي</span></div>';
-    h+='<div class="stat"><b>'+p.left+'</b><span>صفحة باقية</span></div>';
-    h+='<div class="stat"><b>'+p.due+'</b><span>المفروض تكون وصلت لها</span></div>';
-    h+='<div class="stat"><b>'+p.perDay+'</b><span>صفحة/يوم لو بدأت من أول المصحف</span></div>';
-    var dtxt=p.diff>0?('متقدم '+p.diff):(p.diff<0?('متأخر '+(-p.diff)):'في الميعاد');
-    h+='<div class="stat"><b style="font-size:16px;padding-top:3px">'+dtxt+'</b><span>الفرق عن الخطة</span></div>';
+    h+='<div class="stat"><b>'+p.need+'</b><span>'+t('statNeed')+'</span></div>';
+    h+='<div class="stat"><b>'+p.leftDays+'</b><span>'+t('statDaysLeft')+'</span></div>';
+    h+='<div class="stat"><b>'+p.left+'</b><span>'+t('statPagesLeft')+'</span></div>';
+    h+='<div class="stat"><b>'+p.due+'</b><span>'+t('statShould')+'</span></div>';
+    h+='<div class="stat"><b>'+p.perDay+'</b><span>'+t('statPerDayStart')+'</span></div>';
+    var dtxt=p.diff>0?fill(t('diffAhead'),{n:p.diff}):(p.diff<0?fill(t('diffBehind'),{n:-p.diff}):t('diffOn'));
+    h+='<div class="stat"><b style="font-size:15px;padding-top:4px">'+dtxt+'</b><span>'+t('statDiff')+'</span></div>';
     h+='</div>';
-    h+='<div class="hint">بدأت من <b>'+fmtAr(p.start)+'</b> · لو التأخير زاد، الرقم اللي فوق بيتغيّر لوحده.</div>';
+    h+='<div class="hint">'+fill(t('hintStarted'),{d:'<b>'+fmtDate(p.start)+'</b>'})+'</div>';
     h+='</div>';
   }
   return h;
@@ -427,9 +751,9 @@ function planHTML(){
 function juzHTML(){
   var cur=curPage(),ci=juzIndex(cur);
   var h='<div class="card tight"><div class="row">';
-  h+='<div class="stat" style="flex:1"><b>'+cur+'</b><span>واصل لصفحة</span></div>';
-  h+='<div class="stat" style="flex:1"><b>'+Math.round(cur/TOTAL*100)+'%</b><span>من المصحف</span></div>';
-  h+='<div class="stat" style="flex:1"><b>'+(cur?ci+1:'—')+'</b><span>الجزء الحالي</span></div>';
+  h+='<div class="stat" style="flex:1"><b>'+cur+'</b><span>'+t('juzReached')+'</span></div>';
+  h+='<div class="stat" style="flex:1"><b>'+Math.round(cur/TOTAL*100)+'%</b><span>'+t('juzPct')+'</span></div>';
+  h+='<div class="stat" style="flex:1"><b>'+(cur?ci+1:'—')+'</b><span>'+t('juzCurrent')+'</span></div>';
   h+='</div></div><div class="card">';
   for(var i=0;i<30;i++){
     var s0=JUZ[i],e0=(i<29?JUZ[i+1]-1:604),tot=e0-s0+1;
@@ -448,26 +772,69 @@ function juzHTML(){
 function memoHTML(){
   var l=memoSort();
   var h='<div class="card">';
-  h+='<h2 class="sec" style="margin-top:0">سجّل حفظ جديد</h2>';
+  h+='<h2 class="sec" style="margin-top:0">'+t('addMemo')+'</h2>';
   h+='<form id="mf">';
-  h+='<label class="f">التاريخ</label><input id="m_d" type="date" value="'+todayISO()+'">';
-  h+='<label class="f">اللي حفظته</label><input id="m_t" type="text" placeholder="مثال: سورة الملك 1-5">';
-  h+='<div style="height:12px"></div><button class="btn" type="submit">أضف</button>';
+  h+='<label class="f">'+t('date')+'</label><input id="m_d" type="date" value="'+todayISO()+'">';
+  h+='<label class="f">'+t('whatMemo')+'</label><input id="m_t" type="text" placeholder="'+t('whatMemoPh')+'">';
+  h+='<div style="height:12px"></div><button class="btn" type="submit">'+t('add')+'</button>';
   h+='</form></div>';
-  h+='<h2 class="sec">الحفظ والمراجعة ('+l.length+')</h2>';
+  h+='<h2 class="sec">'+fill(t('memosSec'),{n:l.length})+'</h2>';
   h+='<div class="card tight">';
-  if(!l.length)h+='<div class="empty">لسه مفيش حفظ مسجّل</div>';
+  if(!l.length)h+='<div class="empty">'+t('emptyMemo')+'</div>';
   l.forEach(function(m){
     var i=memoInfo(m),real=state.memo.indexOf(m);
     h+='<div class="item"><div class="main"><div class="t1">'+esc(m.text)+'</div>';
-    h+='<div class="t2">حفظته '+fmtAr(m.d)+(i.done?'':'<br>المراجعة القادمة '+fmtAr(i.next))+'</div></div>';
+    h+='<div class="t2">'+fill(t('memorisedOn'),{d:fmtDate(m.d)})+(i.done?'':'<br>'+fill(t('nextReview'),{d:fmtDate(i.next)}))+'</div></div>';
     h+='<span class="badge '+i.cls+'">'+i.status+'</span>';
-    if(!i.done)h+='<button class="btn sm" data-act="adv" data-i="'+real+'" style="background:#1F3B2C">خلصت</button>';
+    if(!i.done)h+='<button class="btn sm" data-act="adv" data-i="'+real+'" style="background:#1F3B2C">'+t('btnDone')+'</button>';
     h+='<button class="del" data-act="mdel" data-i="'+real+'">✕</button></div>';
   });
   h+='</div>';
-  h+='<div class="hint">كل مرة تدوس «خلصت» بيزيد رقم المرحلة، والموعد الجاي يتحسب لوحده: بعد يوم، 3 أيام، أسبوع، أسبوعين، شهر، شهرين، 4 شهور.</div>';
+  h+='<div class="hint">'+t('memoHint')+'</div>';
   return h;
+}
+
+function settingsHTML(){
+  var h='<div class="card">';
+  h+='<h2 class="sec" style="margin-top:0">'+t('setLang')+'</h2>';
+  h+='<div class="langrow" id="langRow">';
+  LANGS.forEach(function(l){
+    h+='<button class="langbtn'+(l.code===lang?' on':'')+'" data-act="lang" data-lang="'+l.code+'">'+l.name+'</button>';
+  });
+  h+='</div></div>';
+  h+='<div class="card">';
+  h+='<h2 class="sec" style="margin-top:0">'+t('setData')+'</h2>';
+  h+='<div class="row"><button class="btn ghost sm" data-act="backup">'+t('btnBackup')+'</button><button class="btn ghost sm" data-act="restore">'+t('btnRestore')+'</button></div>';
+  h+='<input type="file" id="restoreFile" accept="application/json,.json" style="display:none">';
+  h+='</div>';
+  h+='<div class="card">';
+  h+='<h2 class="sec" style="margin-top:0">'+t('setAbout')+'</h2>';
+  h+='<div style="font-size:14px;line-height:1.7">'+t('aboutText')+'</div>';
+  h+='<div class="credit" style="margin-top:12px">حروفي · محمد صبحى الفرماوي</div>';
+  h+='</div>';
+  return h;
+}
+
+function applyLang(){
+  var L0=L();
+  document.documentElement.lang=L0.code;
+  document.documentElement.dir=L0.dir;
+  document.title=t('appTitle')+' · حروفي';
+  document.getElementById('appTitle').textContent=t('appTitle');
+  document.getElementById('navHome').textContent=t('navHome');
+  document.getElementById('navLog').textContent=t('navLog');
+  document.getElementById('navPlan').textContent=t('navPlan');
+  document.getElementById('navJuz').textContent=t('navJuz');
+  document.getElementById('navMemo').textContent=t('navMemo');
+}
+
+function buildPicker(){
+  var el=document.getElementById('langList');
+  var h='';
+  LANGS.forEach(function(l){
+    h+='<button class="langbtn'+(l.code===lang?' on':'')+'" data-pick="'+l.code+'">'+l.name+'</button>';
+  });
+  el.innerHTML=h;
 }
 
 function render(){
@@ -475,7 +842,8 @@ function render(){
   else if(tab==='log')view.innerHTML=logHTML();
   else if(tab==='plan')view.innerHTML=planHTML();
   else if(tab==='juz')view.innerHTML=juzHTML();
-  else view.innerHTML=memoHTML();
+  else if(tab==='memo')view.innerHTML=memoHTML();
+  else view.innerHTML=settingsHTML();
   var btns=document.querySelectorAll('#tabs button');
   for(var i=0;i<btns.length;i++){btns[i].className=(btns[i].getAttribute('data-tab')===tab?'on':'');}
   window.scrollTo(0,0);
@@ -499,8 +867,8 @@ function bind(){
 function readNum(id){var v=document.getElementById(id).value;return v===''?null:parseInt(v,10)}
 function saveQuick(){
   var from=readNum('q_from'),to=readNum('q_to'),d=todayISO();
-  if(from===null||to===null){toast('اكتب رقم الصفحة اللي وقفت عندها');return;}
-  addEntry(d,from,to,'قراءة','');
+  if(from===null||to===null){toast(t('tNeedPage'));return;}
+  addEntry(d,from,to,'read','');
 }
 function saveFull(){
   var d=document.getElementById('l_d').value||todayISO();
@@ -509,19 +877,19 @@ function saveFull(){
   addEntry(d,from,to,type,note);
 }
 function addEntry(d,from,to,type,note){
-  if(!from||!to){toast('اكتب الصفحتين');return;}
-  if(from<1||to>TOTAL){toast('الصفحات من 1 لـ 604');return;}
-  if(to<from){toast('صفحة النهاية لازم تكون بعد البداية');return;}
-  state.log.push({d:d,from:from,to:to,type:type||'قراءة',note:note||''});
+  if(!from||!to){toast(t('tBothPages'));return;}
+  if(from<1||to>TOTAL){toast(t('tRange'));return;}
+  if(to<from){toast(t('tEndAfter'));return;}
+  state.log.push({d:d,from:from,to:to,type:type||'read',note:note||''});
   save();quick=false;tab='home';render();
-  toast('تم الحفظ — '+(to-from+1)+' صفحة');
+  toast(fill(t('tSaved'),{n:pagesPhrase(to-from+1)}));
 }
 function saveMemo(){
   var d=document.getElementById('m_d').value||todayISO();
-  var t=document.getElementById('m_t').value.trim();
-  if(!t){toast('اكتب اللي حفظته');return;}
-  state.memo.push({id:Date.now(),d:d,text:t,stage:0});
-  save();render();toast('تم — أول مراجعة بعد يوم');
+  var tx=document.getElementById('m_t').value.trim();
+  if(!tx){toast(t('tWriteMemo'));return;}
+  state.memo.push({id:Date.now(),d:d,text:tx,stage:0});
+  save();render();toast(t('tMemoSaved'));
 }
 function restoreFile(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
@@ -530,12 +898,16 @@ function restoreFile(e){
     try{
       var o=JSON.parse(r.result);
       if(!o||typeof o!=='object'||!Array.isArray(o.log))throw 0;
-      if(!confirm('هيتم استبدال كل البيانات اللي على الموبايل بالملف ده. تكمل؟'))return;
-      state={log:o.log||[],end:o.end||'',memo:o.memo||[]};
-      save();render();toast('تم استرجاع البيانات');
-    }catch(err){toast('الملف مش صالح');}
+      if(!confirm(t('cRestore')))return;
+      state={lang:state.lang,log:o.log||[],end:o.end||'',memo:o.memo||[]};
+      save();render();toast(t('tRestored'));
+    }catch(err){toast(t('tBadFile'));}
   };
   r.readAsText(f);
+}
+
+function setLang(code){
+  lang=code;state.lang=code;save();applyLang();render();
 }
 
 document.getElementById('tabs').addEventListener('click',function(e){
@@ -543,15 +915,26 @@ document.getElementById('tabs').addEventListener('click',function(e){
   tab=b.getAttribute('data-tab');quick=false;render();
 });
 
+document.getElementById('gear').addEventListener('click',function(){
+  tab=(tab==='settings')?'home':'settings';quick=false;render();
+});
+
+document.getElementById('langList').addEventListener('click',function(e){
+  var b=e.target.closest('[data-pick]');if(!b)return;
+  setLang(b.getAttribute('data-pick'));
+  document.getElementById('picker').style.display='none';
+});
+
 view.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b)return;
   var act=b.getAttribute('data-act');
   if(act==='quick'){quick=true;render();}
   else if(act==='back'){quick=false;render();}
+  else if(act==='lang'){setLang(b.getAttribute('data-lang'));}
   else if(act==='fast'){
     var n=parseInt(b.getAttribute('data-n'),10);
     var from=readNum('q_from')||(curPage()+1);
-    addEntry(todayISO(),from,from+n-1,'قراءة','');
+    addEntry(todayISO(),from,from+n-1,'read','');
   }
   else if(act==='end'){
     var days=parseInt(b.getAttribute('data-d'),10);
@@ -559,11 +942,11 @@ view.addEventListener('click',function(e){
   }
   else if(act==='del'){
     var i=parseInt(b.getAttribute('data-i'),10);
-    if(confirm('تحذف اليوم ده؟')){state.log.splice(i,1);save();render();}
+    if(confirm(t('cDelDay'))){state.log.splice(i,1);save();render();}
   }
   else if(act==='mdel'){
     var j=parseInt(b.getAttribute('data-i'),10);
-    if(confirm('تحذف الحفظ ده؟')){state.memo.splice(j,1);save();render();}
+    if(confirm(t('cDelMemo'))){state.memo.splice(j,1);save();render();}
   }
   else if(act==='adv'){
     var k=parseInt(b.getAttribute('data-i'),10);
@@ -577,7 +960,11 @@ view.addEventListener('click',function(e){
   else if(act==='restore'){var rf=document.getElementById('restoreFile');if(rf)rf.click();}
 });
 
-load();render();
+load();
+buildPicker();
+applyLang();
+if(!state.lang){document.getElementById('picker').style.display='flex';}
+render();
 </script>
 </body>
 </html>
